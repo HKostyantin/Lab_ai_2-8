@@ -1,0 +1,220 @@
+{
+  "query": "Обчисли середнє арифметичне чисел 12, 18, 25, 30 і поясни результат.",
+  "mode": "Gemini + MCP",
+  "tools": [
+    {
+      "name": "calculate",
+      "description": "Безпечно обчислює арифметичний вираз: + - * / **, avg, sum, min, max.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "expression": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "expression"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "resources": [
+    {
+      "uri": "lab8://calculator/help",
+      "name": "Calculator help",
+      "mimeType": "text/plain",
+      "description": "Довідка з використання Calculator"
+    }
+  ],
+  "resource": {
+    "contents": [
+      {
+        "uri": "lab8://calculator/help",
+        "mimeType": "text/plain",
+        "text": "Calculator: +, -, *, /, **, %, //; avg(1,2), sum(1,2), min(1,2), max(1,2). Ділення на нуль заборонено."
+      }
+    ]
+  },
+  "call": {
+    "name": "calculate",
+    "arguments": {
+      "expression": "avg(12, 18, 25, 30)"
+    }
+  },
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "21.25"
+      }
+    ],
+    "isError": false
+  },
+  "answer": "Середнє арифметичне чисел 12, 18, 25 і 30 дорівнює **21.25**. \n\n*Пояснення:* Сума цих чисел (85) поділена на їхню кількість (4).",
+  "trace": [
+    {
+      "direction": "Client → Server",
+      "message": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "initialize",
+        "params": {
+          "protocolVersion": "2025-03-26",
+          "capabilities": {},
+          "clientInfo": {
+            "name": "Lab8",
+            "version": "1.0.0"
+          }
+        }
+      }
+    },
+    {
+      "direction": "Server → Client",
+      "message": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "protocolVersion": "2025-03-26",
+          "capabilities": {
+            "tools": {},
+            "resources": {}
+          },
+          "serverInfo": {
+            "name": "Lab8 Calculator",
+            "version": "1.0.0"
+          }
+        }
+      }
+    },
+    {
+      "direction": "Client → Server",
+      "message": {
+        "jsonrpc": "2.0",
+        "method": "notifications/initialized"
+      }
+    },
+    {
+      "direction": "Client → Server",
+      "message": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "method": "tools/list",
+        "params": {}
+      }
+    },
+    {
+      "direction": "Server → Client",
+      "message": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "result": {
+          "tools": [
+            {
+              "name": "calculate",
+              "description": "Безпечно обчислює арифметичний вираз: + - * / **, avg, sum, min, max.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "expression": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "expression"
+                ],
+                "additionalProperties": false
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "direction": "Client → Server",
+      "message": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "method": "resources/list",
+        "params": {}
+      }
+    },
+    {
+      "direction": "Server → Client",
+      "message": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "result": {
+          "resources": [
+            {
+              "uri": "lab8://calculator/help",
+              "name": "Calculator help",
+              "mimeType": "text/plain",
+              "description": "Довідка з використання Calculator"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "direction": "Client → Server",
+      "message": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "method": "resources/read",
+        "params": {
+          "uri": "lab8://calculator/help"
+        }
+      }
+    },
+    {
+      "direction": "Server → Client",
+      "message": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "result": {
+          "contents": [
+            {
+              "uri": "lab8://calculator/help",
+              "mimeType": "text/plain",
+              "text": "Calculator: +, -, *, /, **, %, //; avg(1,2), sum(1,2), min(1,2), max(1,2). Ділення на нуль заборонено."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "direction": "Client → Server",
+      "message": {
+        "jsonrpc": "2.0",
+        "id": 5,
+        "method": "tools/call",
+        "params": {
+          "name": "calculate",
+          "arguments": {
+            "expression": "avg(12, 18, 25, 30)"
+          }
+        }
+      }
+    },
+    {
+      "direction": "Server → Client",
+      "message": {
+        "jsonrpc": "2.0",
+        "id": 5,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "21.25"
+            }
+          ],
+          "isError": false
+        }
+      }
+    }
+  ],
+  "error": null,
+  "calls": 2,
+  "seconds": 2.771
+}

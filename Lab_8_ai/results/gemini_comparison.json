@@ -1,0 +1,37 @@
+{
+  "query": "У Python список є змінюваною послідовністю, а кортеж — незмінюваною. Списки зручні, коли потрібно додавати або видаляти елементи. Кортежі використовують, коли набір елементів має залишатися сталим.",
+  "single": {
+    "query": "У Python список є змінюваною послідовністю, а кортеж — незмінюваною. Списки зручні, коли потрібно додавати або видаляти елементи. Кортежі використовують, коли набір елементів має залишатися сталим.",
+    "final": null,
+    "error": "401 UNAUTHENTICATED. {'error': {'code': 401, 'message': 'The bound service account is deleted or disabled. The service account bound to the API key must be active.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCOUNT_STATE_INVALID', 'metadata': {'method': 'google.ai.generativelanguage.v1.GenerativeService.GenerateContent', 'service': 'generativelanguage.googleapis.com'}}]}}",
+    "calls": 1,
+    "seconds": 1.245,
+    "assessment": {
+      "structure": false,
+      "coverage": 0,
+      "total": 4,
+      "checks": [],
+      "passed": false
+    }
+  },
+  "multi": {
+    "query": "У Python список є змінюваною послідовністю, а кортеж — незмінюваною. Списки зручні, коли потрібно додавати або видаляти елементи. Кортежі використовують, коли набір елементів має залишатися сталим.",
+    "plan": [],
+    "draft": null,
+    "review": null,
+    "final": null,
+    "calls": 1,
+    "stages": [],
+    "error": "Планувальник: 401 UNAUTHENTICATED. {'error': {'code': 401, 'message': 'The bound service account is deleted or disabled. The service account bound to the API key must be active.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCOUNT_STATE_INVALID', 'metadata': {'method': 'google.ai.generativelanguage.v1.GenerativeService.GenerateContent', 'service': 'generativelanguage.googleapis.com'}}]}}",
+    "seconds": 1.115,
+    "id": 1,
+    "title": "Python",
+    "assessment": {
+      "structure": false,
+      "coverage": 0,
+      "total": 4,
+      "checks": [],
+      "passed": false
+    }
+  }
+}
